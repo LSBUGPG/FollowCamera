@@ -9,7 +9,6 @@ public class FollowCamera : MonoBehaviour
     [SerializeField] private float time = 5;
     private Vector3 velocity;
 
-
     private void LateUpdate()
     {
         Vector3 position = transform.position;
