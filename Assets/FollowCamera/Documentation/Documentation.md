@@ -12,3 +12,12 @@ First it finds the target position to go to, based on the location of the `playe
 
 > [!NOTE]
 > This is for a 2D project, so in this case the forward direction of the `player` transform, is actually the right vector. When the transform is rotated around the Y axis by 180 degrees, then the sprite is flipped and the right vector points to the left.
+
+Then it moves by using the Unity `SmoothDamp` function to smoothly move to the target position. The `time` member variable controls how fast this function moves the object.
+
+> [!NOTE]
+> If the `player` transform that you are following is moved by a `Rigidbody2D`, then the `Interpolation` parameter needs to be set to `Interpolation` or `Extrapolation`. Otherwise the camera movement will be juddery.
+
+## How to extend
+
+You might want extend this behaviour to work with a top down 2D game. In that case, you would need handle the `lookAhead` variable as a Vector not as a single value.
